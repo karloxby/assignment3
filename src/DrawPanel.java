@@ -3,13 +3,13 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
-import java.util.ArrayList;
+import java.util.List;
 
 
 // This panel represents the animated part of the view with the car images.
 
 public class DrawPanel extends JPanel {
-    ArrayList<Car> cars;
+    List<Car> cars;
     // Just a single image, TODO: Generalize
     BufferedImage volvoImage;
     BufferedImage saabImage;
@@ -18,7 +18,7 @@ public class DrawPanel extends JPanel {
 
 
     // Initializes the panel and reads the images
-    public DrawPanel(int x, int y, ArrayList<Car> cars) {
+    public DrawPanel(int x, int y, List<Car> cars) {
         this.cars = cars;
         this.setDoubleBuffered(true);
         this.setPreferredSize(new Dimension(x, y));
