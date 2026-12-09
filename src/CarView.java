@@ -34,7 +34,7 @@ public class CarView {
 		this.title = title;
 		this.frame = new JFrame(title);
 		this.buttonPanel = new ButtonPanel();
-		this.drawPanel = new DrawPanel(X, Y - 240, cars);
+		this.drawPanel = new DrawPanel(X, Y - 240, cars, new ImageRenderer());
 
 		initComponents(title);
 	}
