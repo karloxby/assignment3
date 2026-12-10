@@ -1,5 +1,5 @@
 
-public interface Movable {
+public interface Movement {
 	void move();
 	void turnLeft();
 	void turnRight();

@@ -1,24 +1,31 @@
 
 import java.awt.*;
 
-public abstract class Car implements Movable {
+public abstract class Car implements Movement {
+	private static final int WIDTH = 100;
+	private static final int HEIGHT = 60;
 	
 	private double enginePower;
 	private int nrDoors;
 	private Color color;
 	private String modelName;
-	private double currentSpeed;
+
 	private double x;
 	private double y;
-	private String direction;
+	private Direction direction;
+
+	private double currentSpeed;
 
 	public Car(double enginePower, int nrDoors, Color color, String modelName) {
 		this.enginePower = enginePower;
 		this.nrDoors = nrDoors;
 		this.color = color;
 		this.modelName = modelName;
-		this.direction = "up";
+		this.direction = Direction.UP;
 	}
+
+	public static int getWidth() { return WIDTH; }
+	public static int getHeight() { return HEIGHT; }
 
 	public double getEnginePower() {
 		return enginePower;
@@ -98,58 +105,51 @@ public abstract class Car implements Movable {
 		this.y = y;
 	}
 
-	public String getCurrentDirection() {
+	public Direction getCurrentDirection() {
 		return direction;
 	}
 
-	public void turnLeft() {
-		switch (direction) {
-			case "up":
-				direction = "left";
-				break;
-			case "left":
-				direction = "down";
-				break;
-			case "down":
-				direction = "right";
-				break;
-			case "right":
-				direction = "up";
-				break;
-		}
+	public void setDirection(Direction direction) {
+		this.direction = direction;
 	}
 
-	public void turnRight() {
-		switch (direction) {
-			case "up":
-				direction = "right";
-				break;
-			case "right":
-				direction = "down";
-				break;
-			case "down":
-				direction = "left";
-				break;
-			case "left":
-				direction = "up";
-				break;
-		}
-	}
 
+	@Override
 	public void move() {
-		switch (direction) {
-			case "up":
-				y = y - currentSpeed;
-				break;
-			case "right":
-				x = x + currentSpeed;
-				break;
-			case "down":
-				y = y + currentSpeed;
-				break;
-			case "left":
-				x = x - currentSpeed;
-				break;
+		if (getCurrentDirection() == Direction.UP) {
+			setPosition(x, y - getCurrentSpeed());
+		} else if (getCurrentDirection() == Direction.LEFT) {
+			setPosition(x - getCurrentSpeed(), y);
+		} else if (getCurrentDirection() == Direction.DOWN) {
+			setPosition(x, y + getCurrentSpeed());
+		} else {
+			setPosition(x + getCurrentSpeed(), y);
+		}
+	}
+
+	@Override
+	public void turnLeft() {
+		if (getCurrentDirection() == Direction.UP) {
+			direction = Direction.LEFT;
+		} else if (getCurrentDirection() == Direction.LEFT) {
+			direction = Direction.DOWN;
+		} else if (getCurrentDirection() == Direction.DOWN) {
+			direction = Direction.RIGHT;
+		} else {
+			direction = Direction.UP;
+		}
+	}
+
+	@Override
+	public void turnRight() {
+		if (getCurrentDirection() == Direction.UP) {
+			direction = Direction.RIGHT;
+		} else if (getCurrentDirection() == Direction.LEFT) {
+			direction = Direction.UP;
+		} else if (getCurrentDirection() == Direction.DOWN) {
+			direction = Direction.LEFT;
+		} else {
+			direction = Direction.DOWN;
 		}
 	}
 

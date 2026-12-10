@@ -37,6 +37,6 @@ public class ImageRenderer implements CarRenderer {
 
         int x = (int) Math.round(car.getCurrentX());
         int y = (int) Math.round(car.getCurrentY());
-        g.drawImage(image, x, y, null);
+        g.drawImage(image, x, y, Car.getWidth(), Car.getHeight(), null);
     }
 }

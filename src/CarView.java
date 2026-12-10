@@ -21,8 +21,8 @@ import java.awt.event.ActionListener;
  */
 
 public class CarView {
-	public static final int X = 800;
-	public static final int Y = 800;
+	private final int width;
+	private final int height;
 
 	private String title;
 
@@ -30,11 +30,14 @@ public class CarView {
 	private final ButtonPanel buttonPanel; 
 	private final DrawPanel drawPanel;
 
-	CarView(String title, List<Car> cars) {
+	CarView(String title, List<Car> cars, int width, int height) {
+		this.width = width;
+		this.height = height;
+
 		this.title = title;
 		this.frame = new JFrame(title);
 		this.buttonPanel = new ButtonPanel();
-		this.drawPanel = new DrawPanel(X, Y - 240, cars, new ImageRenderer());
+		this.drawPanel = new DrawPanel(width, height, cars, new ImageRenderer());
 
 		initComponents(title);
 	}
@@ -57,7 +60,7 @@ public class CarView {
 	
 	private void initComponents(String title) {
 		frame.setTitle(title);
-		frame.setPreferredSize(new Dimension(X, Y));
+		frame.setPreferredSize(new Dimension(width, height + 240));
 		frame.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
 		frame.add(drawPanel);
@@ -84,7 +87,7 @@ public class CarView {
 		controlPanel.add(leftButton, 4);
 		controlPanel.add(rightButton, 5);
 
-		controlPanel.setPreferredSize(new Dimension(X/2 + 4, 200));
+		controlPanel.setPreferredSize(new Dimension(width/2 + 4, 200));
 
 		frame.add(controlPanel);
 
@@ -92,13 +95,13 @@ public class CarView {
 
 		startButton.setBackground(Color.blue);
 		startButton.setForeground(Color.green);
-		startButton.setPreferredSize(new Dimension(X/5 - 5, 200));
+		startButton.setPreferredSize(new Dimension(width/5 - 5, 200));
 
 		frame.add(startButton);
 
 		stopButton.setBackground(Color.red);
 		stopButton.setForeground(Color.black);
-		stopButton.setPreferredSize(new Dimension(X/5 - 5, 200));
+		stopButton.setPreferredSize(new Dimension(width/5 - 5, 200));
 
 		frame.add(stopButton);
 
