@@ -49,6 +49,14 @@ public class CarController {
 		view.addRightListener(e -> {
 			turnRight();
 		});
+
+		view.addAddCarListener(e -> {
+			model.addCar(1);
+		});
+
+		view.addRemoveCarListener(e -> {
+			model.removeCar();
+		});
 	}
 
 	private class TimerListener implements ActionListener {
