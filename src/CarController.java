@@ -18,35 +18,35 @@ public class CarController {
 		this.model = model;
 		this.view = view;
 
-		view.gasButton.addActionListener(e -> {
-			gas(view.amount);
+		view.addGasListener(e -> {
+			gas(view.getAmount());
 		});
 
-		view.turboOnButton.addActionListener(e -> {
+		view.addTurboOnListener(e -> {
 			turboOn();
 		});
 
-		view.turboOffButton.addActionListener(e -> {
+		view.addTurboOffListener(e -> {
 			turboOff();
 		});
 
-		view.brakeButton.addActionListener(e -> {
-			brake(view.amount);
+		view.addBrakeListener(e -> {
+			brake(view.getAmount());
 		});
 
-		view.startButton.addActionListener(e -> {
+		view.addStartListener(e -> {
 			startAllCars();
 		});
 
-		view.stopButton.addActionListener(e -> {
+		view.addStopListener(e -> {
 			stopAllCars();
 		});
 
-		view.leftButton.addActionListener(e -> {
+		view.addLeftListener(e -> {
 			turnLeft();
 		});
 
-		view.rightButton.addActionListener(e -> {
+		view.addRightListener(e -> {
 			turnRight();
 		});
 	}

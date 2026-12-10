@@ -30,34 +30,70 @@ public class CarView {
 	private final ButtonPanel buttonPanel; 
 	private final DrawPanel drawPanel;
 
-	CarView(String title, List<Car> cars, int width, int height) {
+	CarView(String title, List<Car> cars, int width, int height, CarRenderer renderer) {
 		this.width = width;
 		this.height = height;
 
 		this.title = title;
 		this.frame = new JFrame(title);
 		this.buttonPanel = new ButtonPanel();
-		this.drawPanel = new DrawPanel(width, height, cars, new ImageRenderer());
+		this.drawPanel = new DrawPanel(width, height, cars, renderer);
 
 		initComponents(title);
 	}
 
-	JPanel controlPanel = new JPanel();
-	JPanel gasPanel = new JPanel();
-	JSpinner gasSpinner;
+	private final JPanel controlPanel = new JPanel();
+	private final JPanel gasPanel = new JPanel();
+	private JSpinner gasSpinner;
 
-	int amount = 50;
+	private int amount = 50;
 
-	JLabel gasLabel = new JLabel("Amount");
-	JButton gasButton = new JButton("Gas");
-	JButton brakeButton = new JButton("Brake");
-	JButton leftButton = new JButton("← Turn left ←");
-	JButton rightButton = new JButton("→ Turn right →");
-	JButton turboOnButton = new JButton("Saab Turbo on");
-	JButton turboOffButton = new JButton("Saab Turbo off");
-	JButton startButton = new JButton("Start all cars");
-	JButton stopButton = new JButton("Stop all cars");
-	
+	private final JLabel gasLabel = new JLabel("Amount");
+	private final JButton gasButton = new JButton("Gas");
+	private final JButton brakeButton = new JButton("Brake");
+	private final JButton leftButton = new JButton("← Turn left ←");
+	private final JButton rightButton = new JButton("→ Turn right →");
+	private final JButton turboOnButton = new JButton("Saab Turbo on");
+	private final JButton turboOffButton = new JButton("Saab Turbo off");
+	private final JButton startButton = new JButton("Start all cars");
+	private final JButton stopButton = new JButton("Stop all cars");
+
+	int getAmount() {
+		return amount;
+	}
+
+	void addGasListener(ActionListener listener) {
+		gasButton.addActionListener(listener);
+	}
+
+	void addBrakeListener(ActionListener listener) {
+		brakeButton.addActionListener(listener);
+	}
+
+	void addLeftListener(ActionListener listener) {
+		leftButton.addActionListener(listener);
+	}
+
+	void addRightListener(ActionListener listener) {
+		rightButton.addActionListener(listener);
+	}
+
+	void addTurboOnListener(ActionListener listener) {
+		turboOnButton.addActionListener(listener);
+	}
+
+	void addTurboOffListener(ActionListener listener) {
+		turboOffButton.addActionListener(listener);
+	}
+
+	void addStartListener(ActionListener listener) {
+		startButton.addActionListener(listener);
+	}
+
+	void addStopListener(ActionListener listener) {
+		stopButton.addActionListener(listener);
+	}
+
 	private void initComponents(String title) {
 		frame.setTitle(title);
 		frame.setPreferredSize(new Dimension(width, height + 240));
