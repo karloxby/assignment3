@@ -30,14 +30,14 @@ public class CarView {
 	private final ButtonPanel buttonPanel; 
 	private final DrawPanel drawPanel;
 
-	CarView(String title, List<Car> cars, int width, int height) {
+	CarView(String title, List<Car> cars, int width, int height, CarRenderer renderer) {
 		this.width = width;
 		this.height = height;
 
 		this.title = title;
 		this.frame = new JFrame(title);
 		this.buttonPanel = new ButtonPanel();
-		this.drawPanel = new DrawPanel(width, height, cars, new ImageRenderer());
+		this.drawPanel = new DrawPanel(width, height, cars, renderer);
 
 		initComponents(title);
 	}

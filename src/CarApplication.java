@@ -8,10 +8,10 @@ void main() {
 	model.addCar(CarFactory.createVolvo240());
 	model.addCar(CarFactory.createSaab95());
 
-	CarView view = new CarView("CarApplication", model.getCars(), width, height);
+	CarView view = new CarView("CarApplication", model.getCars(), width, height, new ImageRenderer());
 	CarController controller = new CarController(model, view);
 
-	// TODO Observer goes here
+	// model.addObserver(view);  // TODO: turn on when Observer is merged
 
 	controller.startTimer();
 }
