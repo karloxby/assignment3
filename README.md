@@ -15,3 +15,7 @@ for our group, seeing as it would conflict with task 2-4 for assignment3.
 ## Task 2: Model-View-Controller
 
 ![UML class diagram](./uml/task-2.drawio.svg)
+
+## Task 3: More design patterns
+
+![UML Cclass diagram](./uml/task-3.drawio.svg)
