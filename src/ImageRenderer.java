@@ -14,6 +14,7 @@ public class ImageRenderer implements CarRenderer {
     public ImageRenderer() {
         loadImage("Volvo240", "pics/Volvo240.jpg");
         loadImage("Saab95", "pics/Saab95.jpg");
+	loadImage("Scania", "pics/Scania.jpg");
     }
 
     private void loadImage(String modelName, String path) {

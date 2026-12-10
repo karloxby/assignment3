@@ -2,6 +2,7 @@
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Random;
 
 /**
  * Represents the Model of the MVC-pattern.
@@ -18,8 +19,32 @@ public class CarModel {
 		this.height = height;
 	}
 
-	void addCar(Car car) {
-		cars.add(car);
+	void addCar(int carAmount) {
+		if (getCars().size() < 10) {
+			Random r = new Random();
+
+			for (int position=0; position < carAmount; position++) {
+				int randomCar = r.nextInt(3);  // hard coded value
+
+				int x = r.nextInt(width - Car.getWidth());
+				int y = r.nextInt(height - Car.getHeight());
+
+				if (randomCar == 0) {
+					cars.add(CarFactory.createVolvo240(x, y));
+				} else if (randomCar == 1) {
+					cars.add(CarFactory.createSaab95(x, y));
+				} else {
+					cars.add(CarFactory.createScania(x, y));
+				}
+			}
+		}
+	}
+
+	void removeCar() {
+		if (getCars().size() > 0) {
+			// removes the last element
+			cars.remove(getCars().size() - 1);
+		}
 	}
 	
 	public List<Car> getCars() {

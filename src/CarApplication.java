@@ -4,9 +4,9 @@ void main() {
 	int height = 560;
 
 	CarModel model = new CarModel(width, height);
-
-	model.addCar(CarFactory.createVolvo240());
-	model.addCar(CarFactory.createSaab95());
+	
+	// initialise app with 3 cars
+	model.addCar(3);
 
 	CarView view = new CarView("CarApplication", model.getCars(), width, height);
 	CarController controller = new CarController(model, view);
