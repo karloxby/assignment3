@@ -11,7 +11,7 @@ void main() {
 	CarView view = new CarView("CarApplication", model.getCars(), width, height, new ImageRenderer());
 	CarController controller = new CarController(model, view);
 
-	 model.addObserver(view);  // TODO: turn on when Observer is merged
+	 model.addObserver(view);
 
 	controller.startTimer();
 }
