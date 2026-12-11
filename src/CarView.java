@@ -9,17 +9,9 @@ import java.awt.event.ActionListener;
  * Represents the View of the MVC-pattern.
  **/
 
-/**
- * TODO
- * - observer interface
- * - clean up imports and attributes (redundancy)
- */
-
 public class CarView implements Observer {
 	private final int width;
 	private final int height;
-
-	private String title;
 
 	private final JFrame frame;
 	private final ButtonPanel buttonPanel; 
@@ -30,7 +22,6 @@ public class CarView implements Observer {
 		this.width = width;
 		this.height = height;
 
-		this.title = title;
 		this.frame = new JFrame(title);
 		this.buttonPanel = new ButtonPanel(width);
 		this.drawPanel = new DrawPanel(width, height, cars, renderer);

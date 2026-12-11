@@ -20,7 +20,7 @@ public class CarModel {
 		observers.remove(observer);
 	}
 
-	public void notifyObservers() {
+	private void notifyObservers() {
 		for (Observer observer : observers) {
 			observer.update();
 		}
@@ -39,6 +39,10 @@ public class CarModel {
 			Random r = new Random();
 
 			for (int position = 0; position < carAmount; position++) {
+				if (cars.size() >= 10) {
+					break;
+				}
+
 				int randomCar = r.nextInt(3);  // hard coded value
 
 				int x = r.nextInt(width - Car.getWidth());
