@@ -22,4 +22,4 @@ for our group, seeing as it would conflict with task 2-4 for assignment3.
 ![UML class diagram](./uml/task-3.drawio.svg)
 
 **Updated draft:**
-![UML class diagram](./uml/task-3-revision.drawio.svg)
+![UML class diagram](./uml/task-3-revision-update.drawio.svg)
