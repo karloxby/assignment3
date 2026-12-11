@@ -15,7 +15,7 @@ import java.awt.event.ActionListener;
  * - clean up imports and attributes (redundancy)
  */
 
-public class CarView {
+public class CarView implements Observer {
 	private final int width;
 	private final int height;
 
@@ -24,6 +24,7 @@ public class CarView {
 	private final JFrame frame;
 	private final ButtonPanel buttonPanel; 
 	private final DrawPanel drawPanel;
+
 
 	CarView(String title, List<Car> cars, int width, int height, CarRenderer renderer) {
 		this.width = width;
@@ -101,6 +102,11 @@ public class CarView {
 
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setVisible(true);
+	}
+
+	@Override
+	public void update() {
+		drawPanel.repaint();
 	}
 }
 

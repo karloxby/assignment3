@@ -10,6 +10,21 @@ import java.util.Random;
 
 public class CarModel {
 	private final List<Car> cars = new ArrayList<>();
+	private final List<Observer> observers = new ArrayList<>();
+
+	public void addObserver(Observer observer) {
+		observers.add(observer);
+	}
+
+	public void removeObserver(Observer observer) {
+		observers.remove(observer);
+	}
+
+	public void notifyObservers() {
+		for (Observer observer : observers) {
+			observer.update();
+		}
+	}
 
 	private final int width;
 	private final int height;
@@ -23,7 +38,7 @@ public class CarModel {
 		if (getCars().size() < 10) {
 			Random r = new Random();
 
-			for (int position=0; position < carAmount; position++) {
+			for (int position = 0; position < carAmount; position++) {
 				int randomCar = r.nextInt(3);  // hard coded value
 
 				int x = r.nextInt(width - Car.getWidth());
@@ -37,6 +52,7 @@ public class CarModel {
 					cars.add(CarFactory.createScania(x, y));
 				}
 			}
+			notifyObservers();
 		}
 	}
 
@@ -44,8 +60,10 @@ public class CarModel {
 		if (getCars().size() > 0) {
 			// removes the last element
 			cars.remove(getCars().size() - 1);
+			notifyObservers();
 		}
 	}
+
 	
 	public List<Car> getCars() {
 		return Collections.unmodifiableList(cars);
@@ -75,6 +93,7 @@ public class CarModel {
 				car.reverseDirection();
 			}
 		}
+		notifyObservers();
 	}
 
 	void gas(double amount) {
